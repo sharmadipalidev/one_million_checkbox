@@ -2,6 +2,8 @@
 
 A simple real-time checkbox board built with `Express` and `Socket.IO`.
 
+[Watch the YouTube demo video](https://www.youtube.com/watch?v=Liv9ye5IauU)
+
 Users open the page, toggle checkboxes, and see updates broadcast instantly to every connected client. Right now the app is intentionally lightweight and keeps checkbox state in server memory.
 
 ## Features
