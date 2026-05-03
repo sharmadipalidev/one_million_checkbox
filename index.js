@@ -7,7 +7,7 @@ import { publisher, subscriber } from "./redis-connection.js";
 
 import { Server } from "socket.io";
 
-const AUTH_ORIGIN = process.env.AUTH_ORIGIN || "http://localhost:5000";
+const AUTH_ORIGIN = process.env.AUTH_ORIGIN || "http://localhost:7700";
 const AUTH_CLIENT_ID =
   process.env.AUTH_CLIENT_ID || "52fcd42c-c6bb-458a-a7aa-2724760f9791";
 const AUTH_CLIENT_SECRET =

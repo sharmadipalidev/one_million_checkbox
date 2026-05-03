@@ -5,15 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Authenticating</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --bg: #f7f4ec;
-            --surface: rgba(255, 253, 248, 0.94);
-            --ink: #1f1d1a;
-            --muted: #7b4b33;
-            --accent: #d96c3d;
-            --line: rgba(31, 29, 26, 0.08);
-            --shadow: 0 20px 40px rgba(59, 45, 29, 0.12);
+            --surface: rgba(255, 255, 255, 0.84);
+            --ink: #1f2378;
+            --muted: #5d62a4;
+            --accent: #6c63e8;
+            --accent-soft: #dcd9ff;
+            --accent-warm: #ffe398;
+            --line: rgba(86, 92, 194, 0.14);
+            --shadow: 0 24px 60px rgba(108, 99, 232, 0.14);
         }
 
         * {
@@ -27,39 +32,67 @@
             place-items: center;
             padding: 24px;
             color: var(--ink);
-            font-family: "Segoe UI", sans-serif;
+            font-family: "Nunito", "Segoe UI", sans-serif;
             background:
-                radial-gradient(circle at top, rgba(217, 108, 61, 0.18), transparent 32%),
-                linear-gradient(180deg, #f8f4eb 0%, #f2ede2 100%);
+                radial-gradient(circle at top, rgba(220, 217, 255, 0.88), transparent 32%),
+                radial-gradient(circle at 18% 28%, rgba(255, 227, 152, 0.28), transparent 16%),
+                radial-gradient(circle at 82% 24%, rgba(201, 240, 255, 0.45), transparent 18%),
+                linear-gradient(180deg, #fcfbff 0%, #f5f4fd 52%, #f2f5ff 100%);
+            overflow: hidden;
         }
 
         .panel {
             width: min(420px, 100%);
-            padding: 32px 28px;
-            border-radius: 24px;
+            padding: 34px 28px;
+            border-radius: 28px;
             border: 1px solid var(--line);
             background: var(--surface);
             box-shadow: var(--shadow);
             text-align: center;
             backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px dashed rgba(108, 99, 232, 0.18);
+            border-radius: 22px;
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            width: fit-content;
+            margin: 0 auto 16px;
+            padding: 8px 14px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(31, 35, 120, 0.34);
+            background: rgba(220, 217, 255, 0.9);
+            font-family: "Kalam", cursive;
+            font-size: 0.95rem;
+            transform: rotate(-2deg);
         }
 
         h1 {
             margin: 0 0 10px;
-            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-size: clamp(2.1rem, 5vw, 2.9rem);
             letter-spacing: -0.04em;
+            line-height: 1.05;
+            font-weight: 800;
         }
 
         p {
             margin: 0;
             color: var(--muted);
-            font-size: 0.98rem;
+            font-size: 1rem;
+            line-height: 1.6;
         }
 
         .loader {
             display: inline-flex;
             gap: 10px;
-            margin: 24px 0 18px;
+            margin: 26px 0 18px;
             align-items: flex-end;
             height: 42px;
         }
@@ -68,9 +101,10 @@
             width: 12px;
             height: 16px;
             border-radius: 999px;
-            background: linear-gradient(180deg, #ef9b76 0%, var(--accent) 100%);
+            background: linear-gradient(180deg, #9e98ff 0%, var(--accent) 100%);
             animation: rise 0.8s ease-in-out infinite;
             transform-origin: bottom;
+            box-shadow: 0 10px 16px rgba(108, 99, 232, 0.16);
         }
 
         .loader span:nth-child(2) {
@@ -93,11 +127,38 @@
                 opacity: 1;
             }
         }
+
+        .doodle {
+            position: fixed;
+            font-family: "Kalam", cursive;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.55;
+        }
+
+        .d1 {
+            top: 16%;
+            left: 10%;
+            color: #a8a4ff;
+            font-size: 2rem;
+            transform: rotate(-12deg);
+        }
+
+        .d2 {
+            right: 10%;
+            bottom: 18%;
+            color: #ffd88c;
+            font-size: 1.7rem;
+            transform: rotate(18deg);
+        }
     </style>
 </head>
 
 <body>
+    <div class="doodle d1">⌒⌒</div>
+    <div class="doodle d2">○</div>
     <main class="panel">
+        <div class="eyebrow">almost there</div>
         <h1>Completing Login</h1>
         <div class="loader" aria-hidden="true">
             <span></span>
